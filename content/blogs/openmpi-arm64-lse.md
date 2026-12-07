@@ -129,7 +129,7 @@ It's like unlocking three deadbolts, walking into the house, and turning on the 
 Here's a quick summary of what those fixes actually gave us:
 
 - **`opal_lifo` lock-free queue under contention:** **`4.34×–5.53×` faster** (`180.4 -> 32.6 ns` at 2 threads, `168.8 -> 34.0 ns` at 4 threads, and `165.8 -> 38.2 ns` at 8 threads).
-- **Non-blocking `MPI_Test()` polling (`MPI_THREAD_MULTIPLE`):** Eliminated **38.29%** of wasted CPU spin cycles and made `MPI_Test()` **`2.10×` faster** (**52.3%** lower latency, from `57.05` down to `27.20 ns/call`).
+- **Non-blocking `MPI_Test()` polling (`MPI_THREAD_MULTIPLE`):** Eliminated **38.29%** of wasted CPU spin cycles and made `MPI_Test()` **`2.04×` faster** (**51.0%** lower latency, from `57.05` down to `27.93 ns/call`).
 - **ARM64 LSE vs. LL/SC hardware scaling (4 cores):** Dropped retry aborts to `0.000/op`, cutting latency variance by **`3.88×`** and p99 tail latency by **`2.04×`**.
 
 **Who benefits?**
